@@ -1,0 +1,82 @@
+extends ../layout
+
+block content
+  // Page header matches Python layout intent is in layout header/nav
+  section.mb-3
+    .container
+      h2.h5 Available Products
+      div schema:&nbsp;
+        a( target="blank" href="https://adcontextprotocol.org/schemas/v2/media-buy/get-products-request.json") https://adcontextprotocol.org/schemas/v2/media-buy/get-products-request.json
+      form.js-api-form(method='post', action= basePath + 'api/get_products')
+        // Editable request sections
+        .mb-3.p-3.border.rounded.bg-light
+          .d-flex.align-items-center.justify-content-between.mb-2
+            h3.h6.mb-0 Request Payload (editable)
+          | brand_manifest (object: {name, url})&nbsp;
+          a(target="blank" href="https://adcontextprotocol.org/schemas/2.5.0/core/brand-manifest-ref.json") https://adcontextprotocol.org/schemas/2.5.0/core/brand-manifest-ref.json
+          textarea#brand-manifest-text.form-control(name='brand_manifest', rows='8', spellcheck='false') #{brand_manifest}
+          | brief (string)
+          textarea#brief-text.form-control(name='brief', rows='2', spellcheck='false') #{brief}
+          | filters (object)&nbsp;
+          a(target="blank" href="https://adcontextprotocol.org/schemas/2.5.0/core/product-filters.json") https://adcontextprotocol.org/schemas/2.5.0/core/product-filters.json
+          textarea#filters-text.form-control(name='filters', rows='8', spellcheck='false') #{filters}
+
+
+        .mb-3.p-3.border.rounded.bg-light
+          .d-flex.align-items-center.justify-content-between.mb-2
+            h3.h6.mb-0 Request Headers (editable)
+          textarea#headers-text.form-control(name='headers', rows='6', spellcheck='false') #{request_headers}
+          .form-text These headers will be merged into the request. If you disable initialization, ensure required headers are included.
+
+        // Push notification config (optional) — hidden field submitted
+        .d-flex.align-items-center.gap-3
+          .form-check
+            input#init-session.form-check-input(type='checkbox', name='init', value='1', checked)
+            label.form-check-label(for='init-session') Initialize session
+          .form-check.form-switch
+            input#init-type-switch.form-check-input(type='checkbox', name='init_type_switch')
+            label.form-check-label(for='init-type-switch') Initialization: scope3 (on) / standard (off)
+          // Keep a hidden textarea bound to our handler while we show the nicer editor above
+          textarea#pnc(name='pnc', hidden)
+          button#submit.btn.btn-primary(type='submit') Submit
+          span#status.badge.bg-secondary
+
+  // Request Preview
+  .container
+    section.request-preview
+      h3.h6 Current MCP URL
+      p.mb-1 URL:
+      code.d-block.p-2.border.rounded.bg-light #{mcp_url}
+
+  // Results
+  .container
+    section.results.mt-3
+      #poll-cta.my-3
+      .table-responsive.border.rounded
+        table#available-products.table.table-sm.table-striped.align-middle.mb-0
+          thead.table-light(style='position: sticky; top: 0; z-index: 1;')
+            tr#ap-head-row
+          tbody#ap-body
+
+      section.json-view.mt-4
+        h3.h6 JSON Response
+        .table-responsive.border.rounded
+          table#json-table.table.table-sm.table-striped.align-middle.mb-0
+            thead.table-light(style='position: sticky; top: 0; z-index: 1;')
+              tr#json-head-row
+            tbody#json-body
+
+      section#trace-container.trace-section.mt-4
+        h3.h6 Request/Response Trace
+        #trace-list
+
+      details.mt-3
+        summary Raw Response
+        pre#raw-json.border.rounded.p-3
+
+      // Fallback simple result renderer used by current JS
+      h3.mt-3 Result
+      pre#result.code
+
+  // Load the get_products templates script (generates create_media_buy templates from response)
+  script(src= basePath + 'javascripts/getProductsTemplates.js')

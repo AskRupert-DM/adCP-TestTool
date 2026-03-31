@@ -1,0 +1,69 @@
+doctype html
+html
+  head
+    title= title || appName
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    // Bootstrap CSS from jsdelivr CDN
+    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css')
+    // Custom overrides (loaded after Bootstrap)
+    link(rel='stylesheet', href= basePath + 'stylesheets/style.css')
+  body
+    .app-shell
+      aside.app-sidebar
+        .sidebar-brand
+          img.sidebar-logo(src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODciIGhlaWdodD0iNDIiIHZpZXdCb3g9IjAgMCA0MiA0MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aAogICAgZD0iTTIwLjg4MjQgOC4wMDM5MUMxMy44MzEyIDguMDAzOTEgOC4xMTcxOSAxMy43Mzg3IDguMTE3MTkgMjAuODE1NEM4LjExNzE5IDI3Ljg5MjEgMTMuODMxMiAzMy42MjY5IDIwLjg4MjQgMzMuNjI2OUMyNy45MzM1IDMzLjYyNjkgMzMuNjQ3NSAyNy44OTIxIDMzLjY0NzUgMjAuODE1NEMzMy42NDc1IDEzLjczODcgMjcuOTMzNSA4LjAwMzkxIDIwLjg4MjQgOC4wMDM5MVpNMjAuODgyNCAzMS4wMzk1QzE1LjI1NDkgMzEuMDM5NSAxMC42OTUyIDI2LjQ2MzMgMTAuNjk1MiAyMC44MTU0QzEwLjY5NTIgMTUuMTY3NSAxNS4yNTQ5IDEwLjU5MTMgMjAuODgyNCAxMC41OTEzQzI2LjUwOTggMTAuNTkxMyAzMS4wNjk1IDE1LjE2NzUgMzEuMDY5NSAyMC44MTU0QzMxLjA2OTUgMjYuNDYzMyAyNi41MDk4IDMxLjAzOTUgMjAuODgyNCAzMS4wMzk1WiIKICAgIGZpbGw9IiMzMmJlZDIiCiAgICBjbGFzcz0ic3ZnLWVsZW0tMSIKICA+PC9wYXRoPgogIDxwYXRoCiAgICBkPSJNMjAuODg0MSAwQzkuMzUwMjIgMCAwIDkuMzg0MTYgMCAyMC45NTk5QzAgMzIuNTM1NiA5LjM1MDIyIDQxLjkxOTggMjAuODg0MSA0MS45MTk4QzMyLjQxNzkgNDEuOTE5OCA0MS43NjgyIDMyLjUzNTYgNDEuNzY4MiAyMC45NTk5QzQxLjc2ODIgOS4zODQxNiAzMi40MTc5IDAgMjAuODg0MSAwWk0yMC44ODQxIDM5LjMxMzFDMTAuNzA2NiAzOS4zMTMxIDIuNDUyOTkgMzEuMDI5NSAyLjQ1Mjk5IDIwLjgxNTFDMi40NTI5OSAxMC42MDA2IDEwLjcwNjYgMi4zMTcwOCAyMC44ODQxIDIuMzE3MDhDMzEuMDYxNiAyLjMxNzA4IDM5LjMxNTIgMTAuNjAwNiAzOS4zMTUyIDIwLjgxNTFDMzkuMzE1MiAzMS4wMjk1IDMxLjA2MTYgMzkuMzEzMSAyMC44ODQxIDM5LjMxMzFaIgogICAgZmlsbD0iIzMyYmVkMiIKICAgIGNsYXNzPSJzdmctZWxlbS0yIgogID48L3BhdGg+CiAgPHBhdGgKICAgIGQ9Ik0yMC44ODUzIDMuOTM5NDVDMTEuNjAyNCAzLjkzOTQ1IDQuMDcwMzEgMTEuNDk4OSA0LjA3MDMxIDIwLjgxNTVDNC4wNzAzMSAzMC4xMzIxIDExLjYwMjQgMzcuNjkxNSAyMC44ODUzIDM3LjY5MTVDMzAuMTY4MiAzNy42OTE1IDM3LjcwMDMgMzAuMTMyMSAzNy43MDAzIDIwLjgxNTVDMzcuNzAwMyAxMS40OTg5IDMwLjE2ODIgMy45Mzk0NSAyMC44ODUzIDMuOTM5NDVaTTIwLjg4NTMgMzUuMDg0OEMxMy4wMjYxIDM1LjA4NDggNi42NTc5OCAyOC42OTM1IDYuNjU3OTggMjAuODA1OEM2LjY1Nzk4IDEyLjkxODEgMTMuMDI2MSA2LjUzNjUxIDIwLjg4NTMgNi41MzY1MUMyOC43NDQ1IDYuNTM2NTEgMzUuMTEyNyAxMi45Mjc4IDM1LjExMjcgMjAuODE1NUMzNS4xMTI3IDI4LjcwMzIgMjguNzQ0NSAzNS4wODQ4IDIwLjg4NTMgMzUuMDg0OFoiCiAgICBmaWxsPSIjMzJiZWQyIgogICAgY2xhc3M9InN2Zy1lbGVtLTQiCiAgPjwvcGF0aD4KPC9zdmc+Cg==', alt='Ozone')
+          .brand-text
+            span.brand-name Ozone Ad Manager
+            span.brand-subtitle AdCP Test Client
+        nav.sidebar-nav
+          a.sidebar-link(class=(title==='Get Products' ? 'active' : ''), href= basePath + 'get_products') Get Products
+          a.sidebar-link(class=(title==='List Creative Formats' ? 'active' : ''), href= basePath + 'list_creative_formats') List Creative Formats
+          a.sidebar-link(class=(title==='Tools List' || title==='Home' ? 'active' : ''), href= basePath + '') Tools List
+          a.sidebar-link(class=(title==='Create Media Buy' ? 'active' : ''), href= basePath + 'create_media_buy') Create Media Buy
+          a.sidebar-link(class=(title==='Update Media Buy' ? 'active' : ''), href= basePath + 'update_media_buy') Update Media Buy
+          a.sidebar-link(class=(title==='Sync Creatives' ? 'active' : ''), href= basePath + 'sync_creatives') Sync Creatives
+          a.sidebar-link(class=(title==='Poll' ? 'active' : ''), href= basePath + 'poll') Poll
+        .sidebar-footer
+          if currentUser
+            form(method='post', action= basePath + 'logout')
+              button.btn.btn-outline-light.btn-sm.w-100(type='submit') Logout
+          else
+            a.btn.btn-outline-light.btn-sm.w-100(href= basePath + 'login') Login
+
+      main.app-main
+        header.app-header
+          .header-title
+            h1.h4.mb-1= title || appName
+            p.text-muted.mb-0 Use this simple UI to call AdCP MCP endpoints.
+
+        // Flash messages
+        if flash && flash.error && flash.error.length
+          .alert.alert-danger.mt-3(role='alert')
+            ul.mb-0
+              each m in flash.error
+                li= m
+        if flash && flash.success && flash.success.length
+          .alert.alert-success.mt-3(role='alert')
+            ul.mb-0
+              each m in flash.success
+                li= m
+
+        // Page content
+        .app-content.app-content--left
+          block content
+
+        footer.app-footer.text-muted
+          small #{appName} — demo
+
+    // Loading overlay (hidden by default)
+    #loading-overlay
+      .overlay-box
+        .spinner-border.text-light(role='status')
+          span.visually-hidden Loading...
+        p.mt-2.mb-0 Please wait…
+
+    // Bootstrap Bundle (with Popper)
+    script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js')
+    // App script
+    script(src= basePath + 'javascripts/main.js')

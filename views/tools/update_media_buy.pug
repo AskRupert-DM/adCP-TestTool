@@ -1,0 +1,159 @@
+extends ../layout
+
+block content
+  .container
+    h1.h5 Update Media Buy
+    p Calls MCP tools/call update_media_buy with a sample payload.
+
+    // Push Notification Config UI (optional)
+    .mb-3.p-3.border.rounded.bg-light
+      .d-flex.align-items-center.justify-content-between.mb-2
+        h3.h6.mb-0 push_notification_config (optional)
+        .form-check.ms-3
+          input#include-pnc.form-check-input(type='checkbox' checked=true)
+          label.form-check-label(for='include-pnc') Include this push_notification_config
+      textarea#pnc-text.form-control(rows='6', spellcheck='false')
+        | {
+        |   "url": "https://www.ardm.io/ozone/20260127_adcp/client.php",
+        |   "authentication": {
+        |     "schemes": ["HMAC-SHA256"],
+        |     "credentials": "placeholder_secret_min_32_characters_required"
+        |   }
+        | }
+      .form-text When the checkbox is ticked, the JSON above will be added to the request under the key
+        code push_notification_config
+
+    form.js-api-form(method='post', action= basePath + 'api/update_media_buy')
+      .mb-3.p-3.border.rounded.bg-light
+        .d-flex.align-items-center.justify-content-between.mb-2
+          h3.h6.mb-0 Request Payload (editable)
+        textarea#payload-text.form-control(name='payload', rows='40', spellcheck='false')
+          | {
+          |     "jsonrpc": "2.0",
+          |     "id": "update_media_buy-9a8d2e90",
+          |     "method": "tools/call",
+          |     "params": {
+          |         "name": "update_media_buy",
+          |         "arguments": {
+          |             "media_buy_id": "950a7543-354e-4733-85ab-9efd3adc67c7",
+          |             "paused": false,
+          |             "start_time": "asap",
+          |             "end_time": "2026-03-15T23:59:59Z",
+          |             "packages": [
+          |                 {
+          |                     "package_id": "b7f29807-61da-4295-aef8-149d3895b755",
+          |                     "budget": 6500,
+          |                     "pacing": "even",
+          |                     "bid_price": 9.75,
+          |                     "impressions": 800000,
+          |                     "paused": false,
+          |                     "targeting_overlay": {
+          |                         "geo": {
+          |                             "country": [
+          |                                 "GB"
+          |                             ],
+          |                             "region": [
+          |                                 "England"
+          |                             ],
+          |                             "city": [
+          |                                 "London"
+          |                             ]
+          |                         },
+          |                         "device_type": [
+          |                             "desktop",
+          |                             "mobile"
+          |                         ],
+          |                         "category": {
+          |                             "include": [
+          |                                 "IAB1",
+          |                                 "IAB1-1"
+          |                             ]
+          |                         }
+          |                     },
+          |                     "creative_ids": [
+          |                         "my_creative_id_1",
+          |                         "mark1"
+          |                     ]
+          |                 }
+          |             ],
+          |             "push_notification_config": {
+          |                 "url": "https://example.comxxxx/adcp/webhook/update_media_buy/mb_044e9bc3-64a7-4891-944b-990e43bce174",
+          |                 "authentication": {
+          |                     "schemes": [
+          |                         "HMAC-SHA256"
+          |                     ],
+          |                     "credentials": "placeholder_secret_min_32_characters_required"
+          |                 }
+          |             },
+          |             "context": {
+          |                 "request_id": "req_20260212_101500_update_mb",
+          |                 "trace_id": "trace_9f3f1d1e-7c2c-4b2b-8e23-7f9b2e2b7a11",
+          |                 "source": "adcp-testtool"
+          |             },
+          |             "ext": {
+          |                 "notes": "Update end_time, adjust budgets/pacing, toggle package paused, refresh creative assignments",
+          |                 "debug": true
+          |             }
+          |         }
+          |     }
+          | }
+
+      .mb-3.p-3.border.rounded.bg-light
+        .d-flex.align-items-center.justify-content-between.mb-2
+          h3.h6.mb-0 Request Headers (editable)
+        textarea#headers-text.form-control(name='headers', rows='6', spellcheck='false') #{request_headers}
+
+      .d-flex.align-items-center.gap-3
+        .form-check
+          input#init-cmb.form-check-input(type='checkbox', name='init', value='1', checked)
+          label.form-check-label(for='init-cmb') Initialize session
+        .form-check.form-switch
+          input#init-type-switch-cmb.form-check-input(type='checkbox', name='init_type_switch')
+          label.form-check-label(for='init-type-switch-cmb') Initialization: scope3 (on) / standard (off)
+        // hidden field actually submitted
+        textarea#pnc(name='pnc', hidden)
+        button.btn.btn-primary(type='submit') Submit
+        span#status.badge.bg-secondary
+
+  .container
+    section.request-preview
+      h3.h6 Current MCP URL
+      p.mb-1 URL:
+      code.d-block.p-2.border.rounded.bg-light #{mcp_url}
+
+  .container
+    section.results.mt-3
+      // Optional area for a poll CTA if backend returns polling info in the future
+      #poll-cta.my-3
+
+      // Primary results table (kept for consistency with other pages)
+      .table-responsive.border.rounded
+        table#available-products.table.table-sm.table-striped.align-middle.mb-0
+          thead.table-light(style='position: sticky; top: 0; z-index: 1;')
+            tr#ap-head-row
+          tbody#ap-body
+
+      // Flattened JSON view (optional)
+      section.json-view.mt-4
+        h3.h6 JSON Response
+        .table-responsive.border.rounded
+          table#json-table.table.table-sm.table-striped.align-middle.mb-0
+            thead.table-light(style='position: sticky; top: 0; z-index: 1;')
+              tr#json-head-row
+            tbody#json-body
+
+      // Chronological request/response trace — filled by public/javascripts/main.js
+      section#trace-container.trace-section.mt-4
+        h3.h6 Request/Response Trace
+        #trace-list
+
+      details.mt-3
+        summary Raw Response
+        pre#raw-json.border.rounded.p-3
+
+      // Fallback simple result renderer
+      h3.mt-3 Result
+      pre#result.code.border.rounded.p-2.bg-light
+
+  // Load the update_media_buy links script
+  script#update-media-buy-links-script(src= basePath + 'javascripts/updateMediaBuyLinks.js' data-adcp-ui-url=adcp_ui_url)

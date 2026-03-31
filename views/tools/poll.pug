@@ -1,0 +1,28 @@
+extends ../layout
+
+block content
+  .container
+    h1.h5 Poll
+    p Perform a GET to a polling URL using standard ADCP headers.
+    form.js-poll-form(method='post', action= basePath + 'api/poll')
+      .mb-3
+        label.form-label(for='url') Poll URL (must be http://localhost... or https://adcp.ardm.io...)
+        input#url.form-control(type='text', name='url', placeholder='https://adcp.ardm.io/poll/123', required)
+
+      .mb-3.p-3.border.rounded.bg-light
+        .d-flex.align-items-center.justify-content-between.mb-2
+          h3.h6.mb-0 Request Headers (editable)
+        textarea#headers-text.form-control(name='headers', rows='6', spellcheck='false') #{request_headers}
+
+      .form-actions
+        button.btn.btn-primary(type='submit') Poll
+
+  .container
+    section.request-preview
+      h3.h6 Request Preview
+      // Headers preview removed as it is now editable in the form above
+
+  .container
+    section.results.mt-3
+      h3.h6 JSON Response
+      pre#result.code.border.rounded.p-2.bg-light

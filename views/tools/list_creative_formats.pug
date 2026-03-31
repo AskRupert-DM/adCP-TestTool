@@ -1,0 +1,67 @@
+extends ../layout
+
+block content
+  .container
+    h1.h5 List Creative Formats
+    p Calls MCP tools/call list_creative_formats (no brief/manifest).
+
+    form.js-api-form(method='post', action= basePath + 'api/list_creative_formats')
+      .mb-3.p-3.border.rounded.bg-light
+        .d-flex.align-items-center.justify-content-between.mb-2
+          h3.h6.mb-0 Request Payload (editable)
+        textarea#payload-text.form-control(name='payload', rows='12', spellcheck='false') #{request_payload}
+
+      .mb-3.p-3.border.rounded.bg-light
+        .d-flex.align-items-center.justify-content-between.mb-2
+          h3.h6.mb-0 Request Headers (editable)
+        textarea#headers-text.form-control(name='headers', rows='6', spellcheck='false') #{request_headers}
+
+      .d-flex.align-items-center.gap-3
+        .form-check
+          input#init-session-lcf.form-check-input(type='checkbox', name='init', value='1', checked)
+          label.form-check-label(for='init-session-lcf') Initialize session
+        .form-check.form-switch
+          input#init-type-switch-lcf.form-check-input(type='checkbox', name='init_type_switch')
+          label.form-check-label(for='init-type-switch-lcf') Initialization: scope3 (on) / standard (off)
+        button.btn.btn-primary(type='submit') Submit
+        span#status.badge.bg-secondary
+
+  .container
+    section.request-preview
+      h3.h6 Current MCP URL
+      p.mb-1 URL:
+      code.d-block.p-2.border.rounded.bg-light #{mcp_url}
+
+  .container
+    section.results.mt-3
+      // Optional area for a poll CTA if backend returns polling info in the future
+      #poll-cta.my-3
+
+      // Primary results table (kept for consistency with other pages)
+      .table-responsive.border.rounded
+        table#available-products.table.table-sm.table-striped.align-middle.mb-0
+          thead.table-light(style='position: sticky; top: 0; z-index: 1;')
+            tr#ap-head-row
+          tbody#ap-body
+
+      // Flattened JSON view (optional)
+      section.json-view.mt-4
+        h3.h6 JSON Response
+        .table-responsive.border.rounded
+          table#json-table.table.table-sm.table-striped.align-middle.mb-0
+            thead.table-light(style='position: sticky; top: 0; z-index: 1;')
+              tr#json-head-row
+            tbody#json-body
+
+      // Chronological request/response trace — filled by public/javascripts/main.js
+      section#trace-container.trace-section.mt-4
+        h3.h6 Request/Response Trace
+        #trace-list
+
+      details.mt-3
+        summary Raw Response
+        pre#raw-json.border.rounded.p-3
+
+      // Fallback simple result renderer
+      h3.mt-3 Result
+      pre#result.code.border.rounded.p-2.bg-light

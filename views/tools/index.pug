@@ -1,0 +1,30 @@
+extends ../layout
+
+block content
+  .container
+    h1.h5 Tools List
+    p Calls MCP tools/list.
+    form.js-api-form(method='post', action= basePath + 'api/tools/list')
+      .d-flex.align-items-center.gap-3
+        .form-check
+          input#init-tools.form-check-input(type='checkbox', name='init', value='1', checked)
+          label.form-check-label(for='init-tools') Initialize session
+        .form-check.form-switch
+          input#init-type-switch-tools.form-check-input(type='checkbox', name='init_type_switch')
+          label.form-check-label(for='init-type-switch-tools') Initialization: scope3 (on) / standard (off)
+        button.btn.btn-primary(type='submit') Refresh tools/list
+
+  .container
+    section.request-preview
+      h3.h6 Request Preview
+      p.mb-1 URL:
+      code.d-block.p-2.border.rounded.bg-light #{mcp_url}
+      p.mt-3.mb-1 Payload:
+      pre.code-block.border.rounded.p-2.bg-light #{request_payload}
+      p.mt-3.mb-1 Headers:
+      pre.code-block.border.rounded.p-2.bg-light #{request_headers}
+
+  .container
+    section.results.mt-3
+      h3.h6 JSON Response
+      pre#result.code.border.rounded.p-2.bg-light
